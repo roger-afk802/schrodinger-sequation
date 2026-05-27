@@ -37,5 +37,23 @@ plt.legend()
 plt.xlabel('E (eV)')
 plt.xlim(0,V0_eV)
 plt.ylim(-2,10)
-
+feven=ytan-yrhs 
+fodd=ycot-yrhs
+roots = []
+i=0
+for i in range(len(E) -1):
+    if feven[i]*feven[i+1]<0:
+        roots.append(E[i])
+    if fodd[i]*fodd[i+1]<0:
+        roots.append(E[i])
+roots.sort() 
+roots2=[]
+for i in range(len(roots)):
+    if len(roots2)==0:
+        roots2.append(roots[i])
+    elif abs(roots[i] - roots2[-1]) > 0.1:
+        roots2.append(roots[i])
+for n, e in enumerate(roots2, start=1):
+    plt.plot(e,f_rhs(e),"ko")#畫黑點
+    plt.text(e+0.5,f_rhs(e)+0.3,f"{e:.2f} eV\nn={n}")
 plt.show()
